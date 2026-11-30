@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danyella Santana · Data Analyst</title>
+<meta name="description" content="Danyella (Dany) Santana — Data Analyst in Ireland. 8+ years across telecoms, inflight entertainment and retail media: analytics, reporting and automation.">
+<meta property="og:title" content="Danyella Santana · Data Analyst">
+<meta property="og:description" content="Analytics, reporting & automation. 8+ years turning customer, commercial and operational data into decisions.">
+<meta property="og:image" content="https://danycsantana.github.io/Portfolio/dany-square.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600..800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ink:#14131C; --ink2:#1F1E2A; --cream:#F5F1EA; --paper:#FFFCF6; --line:#E3DCCF;
+  --coral:#FF6A4D; --coral-d:#C23F22; --lilac:#B7A4FF; --soft-d:#CFCADB; --soft-l:#4B4858;
+  --display:'Syne',Arial,sans-serif; --text:'DM Sans',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--text);background:var(--ink);color:var(--cream);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+section{padding:120px 0;position:relative}
+.light{background:var(--cream);color:var(--ink)}
+.dark{background:var(--ink);color:var(--cream)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);margin-bottom:18px}
+.light .eyebrow{color:var(--coral-d)}
+h1,h2,.display{font-family:var(--display);letter-spacing:-.03em;line-height:1.02}
+h2{font-size:clamp(40px,6vw,76px);font-weight:700;max-width:16ch}
+h3{font-size:22px;font-weight:700;line-height:1.25}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.5}
+.soft-d{color:var(--soft-d)} .soft-l{color:var(--soft-l)}
+.acc{color:var(--coral)} .light .acc{color:var(--coral-d)} .lil{color:var(--lilac)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{font-size:15px;padding:8px 16px;border-radius:999px;border:1px solid rgba(245,241,234,.28);white-space:nowrap}
+.light .pill{background:var(--paper);border-color:var(--line)}
+.card{background:var(--ink2);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:28px}
+.light .card{background:var(--paper);border-color:var(--line)}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(20,19,28,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav .logo{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none}
+nav .logo span{color:var(--coral)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;opacity:.8} nav ul a:hover{opacity:1;color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-coral{background:var(--coral);color:var(--ink)}
+.btn-ghost{border:1px solid rgba(245,241,234,.35)}
+@media (max-width:860px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(56px,9vw,118px);font-weight:800}
+.hero .role{font-family:var(--display);font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--coral);margin:18px 0 14px}
+.hero .lead{max-width:34ch;margin-bottom:28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 0}
+.photo{position:relative;justify-self:end;width:min(420px,100%);aspect-ratio:4/5}
+.photo .block{position:absolute;inset:-28px 28px 28px -28px;background:var(--coral);border-radius:32px}
+.photo img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:32px;background:#2A2836}
+.photo .dots{position:absolute;right:-36px;bottom:-36px;width:180px;height:140px;opacity:.6;
+  background-image:radial-gradient(var(--lilac) 3px,transparent 3.5px);background-size:22px 22px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.photo{justify-self:start;width:min(320px,80%);order:-1;margin-left:28px}}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:56px}
+.stat{border-top:2px solid rgba(245,241,234,.2);padding-top:24px}
+.stat .num{font-family:var(--display);font-size:clamp(48px,6vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stat p{margin-top:10px}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* what I do */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.chip{width:56px;height:56px;border-radius:16px;background:var(--ink);display:grid;place-items:center;margin-bottom:18px}
+.chip svg{width:28px;height:28px;stroke:var(--coral);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.three h3{margin-bottom:8px}
+@media (max-width:860px){.three{grid-template-columns:1fr}}
+
+/* timeline */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;padding-top:44px}
+.timeline .rail{position:absolute;top:10px;left:0;right:0;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.timeline.in .rail{transform:scaleX(1)}
+.timeline .node{position:relative}
+.timeline .node::before{content:"";position:absolute;top:-44px;left:0;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.timeline .node.next::before{background:var(--coral)}
+.timeline .yr{font-family:var(--display);font-size:34px;font-weight:700;color:var(--coral-d)}
+.timeline h3{margin:4px 0}
+@media (max-width:860px){.timeline{grid-template-columns:1fr 1fr}.timeline .rail{display:none}.timeline .node::before{display:none}}
+
+/* cases */
+.case-head{display:flex;justify-content:space-between;gap:40px;align-items:end;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.split .lead{margin-bottom:24px}
+.kcards{display:grid;gap:16px}
+.kcards .card .big{font-family:var(--display);font-size:42px;font-weight:700;line-height:1}
+.kcards .card p{margin-top:8px}
+.split.proj{grid-template-columns:.8fr 1.2fr}
+@media (max-width:860px){.split,.split.proj{grid-template-columns:1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* pipeline */
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:56px;margin-top:56px}
+.pipe .flow{position:absolute;left:12%;right:12%;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--coral) 0 10px,transparent 10px 22px);opacity:.75}
+.pipe .packet{position:absolute;top:calc(50% - 8px);left:12%;width:16px;height:16px;border-radius:50%;background:var(--coral);animation:travel 3.6s linear infinite}
+.pipe .packet.p2{background:var(--lilac);animation-delay:1.2s}
+.pipe .packet.p3{background:var(--cream);animation-delay:2.4s}
+@keyframes travel{0%{left:12%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:88%;opacity:0}}
+.pipe .card{position:relative;z-index:1;min-height:210px}
+.pipe .card .step{font-size:14px;font-weight:700;margin-bottom:10px}
+.pipe .card.hl{border:2px solid var(--coral)}
+@media (max-width:860px){.pipe{grid-template-columns:1fr 1fr;gap:16px}.pipe .flow,.pipe .packet{display:none}}
+
+/* bars */
+.legend{display:flex;gap:28px;margin-top:40px;font-size:15px}
+.legend i{display:inline-block;width:30px;height:12px;border-radius:6px;margin-right:10px;vertical-align:middle}
+.bars{display:grid;gap:30px;margin-top:28px}
+.barrow{display:grid;grid-template-columns:260px 1fr 120px;gap:28px;align-items:center}
+.barrow .val{font-family:var(--display);font-size:38px;font-weight:700;color:var(--coral-d);text-align:right}
+.track{height:16px;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.track.after{height:32px}
+.fill{height:100%;width:100%;border-radius:8px;transform:translateX(-101%);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.in .fill{transform:none}
+.before .fill{background:#CFCADB}.after .fill{background:var(--coral)}
+@media (max-width:860px){.barrow{grid-template-columns:1fr 90px}.barrow .lbl{grid-column:1/-1}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px;counter-reset:s}
+.steps .card .n{font-family:var(--display);font-size:38px;font-weight:700;color:var(--lilac)}
+.steps .card:last-child .n{color:var(--coral)}
+.steps h3{margin:10px 0 6px}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+
+/* kepak */
+.score{background:var(--ink);color:var(--cream);border-radius:22px;padding:24px 28px;margin:18px 0}
+.arrow{width:3px;height:34px;background:var(--ink);margin:14px auto 0;position:relative}
+.arrow::after{content:"";position:absolute;left:-7px;bottom:-4px;border:8px solid transparent;border-top-color:var(--ink)}
+.tier{display:flex;align-items:center;gap:18px;margin-top:12px}
+.tier .t{height:40px;border-radius:12px;overflow:hidden}
+
+/* project */
+.browser{background:var(--ink2);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.browser .bar{display:flex;gap:7px;margin:2px 0 12px 6px}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.browser .bar i:nth-child(2){background:var(--lilac)}.browser .bar i:nth-child(3){background:var(--soft-d)}
+.browser img{border-radius:10px;background:#fff;width:100%}
+.projwrap{position:relative}
+.projwrap .mini{position:absolute;width:44%;right:-18px;bottom:-40px;border:4px solid var(--coral);border-radius:14px;transform:rotate(-3deg);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.projsteps{display:grid;gap:18px}
+.projsteps div{border-top:2px solid rgba(245,241,234,.2);padding-top:14px}
+@media (max-width:860px){.projwrap .mini{position:static;width:70%;margin:20px 0 0 auto}}
+
+/* matrix */
+.matrix{margin-top:48px;overflow-x:auto}
+.matrix table{width:100%;border-collapse:collapse;min-width:640px}
+.matrix th{font-size:14px;font-weight:500;color:var(--soft-d);padding:10px;text-align:center}
+.matrix th b{color:var(--cream)}
+.matrix th:first-child{text-align:left}
+.matrix td{border-top:1px solid rgba(245,241,234,.12);padding:14px 10px;text-align:center}
+.matrix td:first-child{text-align:left;font-size:18px}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--coral);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.dot.p{background:var(--lilac)}
+.in .dot{transform:scale(1)}
+.note{font-size:15px;margin-top:18px}
+
+/* credentials */
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:48px}
+.credhead{display:flex;justify-content:space-between;align-items:center;gap:16px}.cred{flex:none;display:inline-block;font-size:13px;font-weight:700;color:var(--coral-d);text-decoration:none;border:1px solid var(--coral-d);border-radius:999px;padding:5px 12px;transition:background .2s,color .2s}.cred:hover{background:var(--coral-d);color:var(--paper)}
+.creds .row{border-top:2px solid var(--ink);padding:16px 0}
+.award{display:flex;gap:22px;align-items:center;background:var(--ink);color:var(--cream);border-radius:24px;padding:26px 28px;margin-bottom:30px}
+.award .star{flex:none;width:64px;height:64px;border-radius:50%;background:var(--coral);display:grid;place-items:center}
+.award .star svg{width:30px;height:30px;fill:var(--ink)}
+.award b{font-family:var(--display);font-size:30px;display:block;line-height:1.1}
+.creds h3{margin:22px 0 12px}
+@media (max-width:860px){.creds{grid-template-columns:1fr}}
+
+/* why */
+.why{margin-top:44px}
+.why .r{display:grid;grid-template-columns:110px 1fr;gap:24px;border-top:2px solid var(--ink);padding:24px 0}
+.why .r .n{font-family:var(--display);font-size:40px;font-weight:700;color:var(--coral-d)}
+
+/* contact */
+.contact{background:var(--coral);color:var(--ink);padding:130px 0}
+.contact .wrap{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.contact h2{font-size:clamp(46px,7vw,96px);font-weight:800;max-width:13ch}
+.contact .eyebrow{color:var(--ink)}
+.contact .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.contact .links a{background:var(--ink);color:var(--cream);padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:500}
+.contact .links a:hover{background:#2A2836}
+.contact img{width:min(300px,60vw);aspect-ratio:1;object-fit:cover;border-radius:50%;border:6px solid var(--ink)}
+.contact .avail{margin-top:26px;font-size:18px}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--soft-d);font-size:14px;padding:26px 0;text-align:center}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){
+  .reveal,.fill,.dot,.timeline .rail{transition:none!important;opacity:1!important;transform:none!important}
+  .pipe .packet{animation:none;display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top">Dany<span>.</span></a>
+<ul><li><a href="#work">Work</a></li><li><a href="#journey">Journey</a></li><li><a href="#toolkit">Toolkit</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="btn btn-coral" href="https://github.com/DanyCSantana/Portfolio/blob/main/Danyella_Santana_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+</div></nav>
+
+<header class="hero dark" id="top"><div class="wrap">
+<div>
+<p class="eyebrow reveal">Data portfolio · Ireland</p>
+<h1 class="reveal d1">Danyella<br>Santana</h1>
+<p class="role reveal d2">Data Analyst</p>
+<p class="lead soft-d reveal d3">Analytics, reporting &amp; automation. 8+ years turning customer, commercial and operational data into decisions.</p>
+<div class="pills reveal d4"><span class="pill">Dublin, Ireland</span><span class="pill">PT · EN · ES</span><span class="pill">Available now</span></div>
+<div class="ctas reveal d4"><a class="btn btn-coral" href="#work">See my work ↓</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/danyella-santana" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="photo reveal d2"><div class="block"></div><img src="dany-portrait.jpg" alt="Photo of Danyella Santana"><div class="dots"></div></div>
+</div></header>
+
+<section class="dark" style="padding-top:40px"><div class="wrap">
+<p class="eyebrow reveal">By the numbers</p>
+<h2 class="reveal d1">A career in four numbers</h2>
+<div class="stats">
+<div class="stat reveal d1"><div class="num acc" data-count="8" data-suffix="+">8+</div><p class="soft-d">years in data analytics, across Brazil and Ireland</p></div>
+<div class="stat reveal d2"><div class="num lil" data-count="8" data-suffix="M+">8M+</div><p class="soft-d">telecom customers analysed for churn, retention and value</p></div>
+<div class="stat reveal d3"><div class="num acc" data-count="240" data-suffix="+">240+</div><p class="soft-d">post-campaign analyses delivered in retail media</p></div>
+<div class="stat reveal d4"><div class="num lil" data-count="29" data-suffix="+">29+</div><p class="soft-d">FMCG brands and portfolios supported, incl. Coca-Cola and PepsiCo</p></div>
+</div>
+</div></section>
+
+<section class="light"><div class="wrap">
+<p class="eyebrow reveal">What I do</p>
+<h2 class="reveal d1" style="max-width:20ch">I turn messy data into decisions people can act on.</h2>
+<div class="three">
+<div class="card reveal d1"><div class="chip"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div><h3>Analyse</h3><p class="soft-l">Campaign, shopper, customer and churn analysis, from the SQL query to a clear answer.</p></div>
+<div class="card reveal d2"><div class="chip"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Automate</h3><p class="soft-l">Python and Excel tools that take repetitive work off people’s desks, by up to 60%.</p></div>
+<div class="card reveal d3"><div class="chip"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Tell the story</h3><p class="soft-l">Dashboards, decks and client reviews that make the numbers land with decision-makers.</p></div>
+</div>
+</div></section>
+
+<section class="light" id="journey" style="padding-top:0"><div class="wrap">
+<p class="eyebrow reveal">The journey</p>
+<h2 class="reveal d1">From Brazil to Dublin</h2>
+<div class="timeline" data-watch>
+<div class="rail"></div>
+<div class="node reveal d1"><div class="yr">2017</div><h3>Oi S.A.</h3><p class="soft-l">Marketing Data Analyst · Rio de Janeiro</p><p style="margin-top:8px">Churn, retention and ARPU across 8M+ customers.</p></div>
+<div class="node reveal d2"><div class="yr">2022</div><h3>Inflight Dublin</h3><p class="soft-l">Data Analyst · Metadata &amp; Automation</p><p style="margin-top:8px">Automation for 20+ airlines and 8+ IFE systems.</p></div>
+<div class="node reveal d3"><div class="yr">2025</div><h3>Musgrave · Elevate</h3><p class="soft-l">Data &amp; Insights Lead · Dublin</p><p style="margin-top:8px">Retail media measurement for 29+ FMCG brands.</p></div>
+<div class="node next reveal d4"><div class="yr">Next</div><h3>Your team?</h3><p class="soft-l">Data Analyst · anywhere in Ireland</p><p style="margin-top:8px">Hands-on analytics, reporting and automation.</p></div>
+</div>
+</div></section>
+
+<section class="dark" id="work"><div class="wrap">
+<p class="eyebrow reveal">Case 01 · Musgrave / Elevate</p>
+<div class="split">
+<div>
+<h2 class="reveal d1">Retail media, measured</h2>
+<p class="lead soft-d reveal d2" style="margin-top:24px">I measured campaigns for brands like Coca-Cola, PepsiCo/Walkers, McCain and Suntory across SuperValu and Centra: email, app, online, outdoor and in-store.</p>
+<div class="pills reveal d3"><span class="pill">SQL</span><span class="pill">Databricks</span><span class="pill">Power BI</span><span class="pill">T-tests</span><span class="pill">Control stores</span></div>
+</div>
+<div class="kcards">
+<div class="card reveal d1"><div class="big acc" data-count="240" data-suffix="+">240+</div><p class="soft-d">post-campaign analyses across 18 planning cycles</p></div>
+<div class="card reveal d2"><div class="big lil">~19%</div><p class="soft-d">relative gain in median campaign uplift in 2026, associated with my store targeting</p></div>
+<div class="card reveal d3"><div class="big acc">~20%</div><p class="soft-d">less analysis time (est.) with a Copilot agent I built</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="dark" style="padding-top:20px"><div class="wrap">
+<p class="eyebrow reveal">Case 02 · Shopper-level measurement</p>
+<h2 class="reveal d1">From inbox to till</h2>
+<p class="lead soft-d reveal d2" style="margin-top:18px">I linked targeted-email audiences to in-store purchases, shopper by shopper.</p>
+<div class="pipe">
+<div class="flow"></div><div class="packet"></div><div class="packet p2"></div><div class="packet p3"></div>
+<div class="card reveal d1"><p class="step acc">01 · Circulator</p><h3>Email audience</h3><p class="soft-d" style="margin-top:6px">Who received the targeted campaign email</p></div>
+<div class="card reveal d2"><p class="step lil">02 · Alterian</p><h3>Match to Loyalty ID</h3><p class="soft-d" style="margin-top:6px">Email addresses matched to shoppers’ loyalty cards</p></div>
+<div class="card reveal d3"><p class="step acc">03 · SQL</p><h3>Query the tills</h3><p class="soft-d" style="margin-top:6px">In-store purchases made by that audience</p></div>
+<div class="card hl reveal d4"><p class="step lil">04 · Insight</p><h3>Email to purchase</h3><p class="soft-d" style="margin-top:6px">Store vs online, and Android, iOS and web patterns</p></div>
+</div>
+<div class="pills reveal" style="margin-top:28px"><span class="pill">Loyalty data integration</span><span class="pill">First-party data matching</span><span class="pill">Measured as association, not causation</span></div>
+</div></section>
+
+<section class="light"><div class="wrap">
+<p class="eyebrow reveal">Case 03 · Inflight Dublin</p>
+<h2 class="reveal d1">Automating the boring bits</h2>
+<div class="legend reveal d2"><span><i style="background:#CFCADB"></i>Before (indexed to 100)</span><span><i style="background:var(--coral)"></i>After my tools</span></div>
+<div class="bars" data-watch>
+<div class="barrow"><div class="lbl"><h3>Translation costs</h3><p class="soft-l" style="font-size:15px">Translation database and generator</p></div><div><div class="track before"><div class="fill"></div></div><div class="track after" style="width:60%"><div class="fill" style="transition-delay:.2s"></div></div></div><div class="val">−40%</div></div>
+<div class="barrow"><div class="lbl"><h3>Processing time</h3><p class="soft-l" style="font-size:15px">Same tool, faster translations</p></div><div><div class="track before"><div class="fill" style="transition-delay:.3s"></div></div><div class="track after" style="width:50%"><div class="fill" style="transition-delay:.5s"></div></div></div><div class="val">−50%</div></div>
+<div class="barrow"><div class="lbl"><h3>Manual work</h3><p class="soft-l" style="font-size:15px">Up to 60%, selected workflows</p></div><div><div class="track before"><div class="fill" style="transition-delay:.6s"></div></div><div class="track after" style="width:40%"><div class="fill" style="transition-delay:.8s"></div></div></div><div class="val">−60%</div></div>
+</div>
+<div class="pills reveal" style="margin-top:40px"><span class="pill">Filename generators · 8+ systems, 20+ airlines</span><span class="pill">Image automation · 800+ folders</span><span class="pill">Disney · Universal · Warner Bros. content data</span></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<p class="eyebrow reveal">Case 04 · Oi S.A. · Brazil</p>
+<h2 class="reveal d1" style="max-width:20ch">Finding the churn hidden in a campaign</h2>
+<div class="steps">
+<div class="card reveal d1"><div class="n">01</div><h3>Spot</h3><p class="soft-d">Involuntary churn on Oi Fibra was rising.</p></div>
+<div class="card reveal d2"><div class="n">02</div><h3>Dig</h3><p class="soft-d">Cohort analysis joining sales, churn, campaign and credit data.</p></div>
+<div class="card reveal d3"><div class="n">03</div><h3>Find</h3><p class="soft-d">An aggressive acquisition offer was bringing in weaker-credit customers.</p></div>
+<div class="card reveal d4"><div class="n">04</div><h3>Act</h3><p class="soft-d">Sales and Marketing changed targeting and fibre-offer eligibility.</p></div>
+</div>
+</div></section>
+
+<section class="light"><div class="wrap">
+<p class="eyebrow reveal">Case 05 · Store targeting</p>
+<div class="split">
+<div>
+<h2 class="reveal d1">Which stores sell premium?</h2>
+<p class="lead soft-l reveal d2" style="margin-top:24px">Kepak wanted the best SuperValu stores for its Wagyu range. I built a store-potential score from three premium signals, ranked every store and compared it with current distribution.</p>
+<p class="reveal d3"><b>Result:</b> a prioritised store list showing where to keep distribution and where to expand, and a method we could reuse for other clients.</p>
+</div>
+<div data-watch>
+<div class="pills reveal d1"><span class="pill">Wine over €50</span><span class="pill">Signature Taste</span><span class="pill">Premium meat</span></div>
+<div class="arrow reveal d2"></div>
+<div class="score reveal d2"><h3>Weighted potential score</h3><p class="soft-d" style="font-size:16px;margin-top:4px">Normalised sales, weekly trends and correlation across the three signals</p></div>
+<div class="tier"><div class="t" style="width:62%"><div class="fill" style="background:var(--coral);transition-delay:.4s"></div></div><span>High priority</span></div>
+<div class="tier"><div class="t" style="width:42%"><div class="fill" style="background:var(--lilac);transition-delay:.6s"></div></div><span>Medium priority</span></div>
+<div class="tier"><div class="t" style="width:22%"><div class="fill" style="background:#CFCADB;transition-delay:.8s"></div></div><span>Low priority</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="split proj" style="margin-top:0">
+<div>
+<p class="eyebrow reveal">Side project · GitHub</p>
+<h2 class="reveal d1" style="font-size:clamp(36px,4.5vw,56px)">From 26M rows to one clear story</h2>
+<div class="projsteps" style="margin-top:30px">
+<div class="reveal d1"><p class="acc"><b>01 · SQL + Python + DuckDB</b></p><p class="soft-d">Cleaned and modelled 26M+ rows of Iowa liquor sales</p></div>
+<div class="reveal d2"><p class="lil"><b>02 · Power BI</b></p><p class="soft-d">Market share, trends, pricing and geography</p></div>
+<div class="reveal d3"><p class="acc"><b>03 · Executive deck</b></p><p class="soft-d">Diageo vs competitors, with recommendations</p></div>
+</div>
+<a class="btn btn-ghost reveal d4" style="margin-top:28px" href="https://github.com/DanyCSantana/sql-python-powerbi-sales-insights" target="_blank" rel="noopener">View the repo →</a>
+</div>
+<div class="projwrap reveal d2">
+<div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="https://raw.githubusercontent.com/DanyCSantana/sql-python-powerbi-sales-insights/main/meu_gif_completo.gif" alt="Animated Power BI dashboard: Iowa liquor sales and Diageo performance by vendor, category, city and year" loading="lazy"></div>
+<img class="mini" src="https://raw.githubusercontent.com/DanyCSantana/sql-python-powerbi-sales-insights/main/Diageo_Presentation.gif" alt="Animated preview of the executive presentation on Diageo’s market performance" loading="lazy">
+</div>
+</div>
+</div></section>
+
+<section class="dark" id="toolkit" style="padding-top:60px"><div class="wrap">
+<p class="eyebrow reveal">Toolkit</p>
+<h2 class="reveal d1">Where I’ve used each tool</h2>
+<div class="matrix reveal d2" data-watch>
+<table>
+<tr><th></th><th><b>Oi</b> · 2017–21</th><th><b>Inflight</b> · 2022–25</th><th><b>Musgrave</b> · 2025–26</th><th style="color:var(--lilac)"><b style="color:var(--lilac)">Own projects</b></th></tr>
+<tr><td>SQL</td><td><span class="dot"></span></td><td></td><td><span class="dot"></span></td><td><span class="dot p"></span></td></tr>
+<tr><td>Excel (advanced)</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
+<tr><td>Python</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot p"></span></td></tr>
+<tr><td>Power BI</td><td></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot p"></span></td></tr>
+<tr><td>Databricks</td><td></td><td></td><td><span class="dot"></span></td><td></td></tr>
+<tr><td>SAS Enterprise Guide</td><td><span class="dot"></span></td><td></td><td></td><td></td></tr>
+<tr><td>Google Analytics 4</td><td></td><td></td><td><span class="dot"></span></td><td></td></tr>
+<tr><td>Jira &amp; Confluence</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td><td></td></tr>
+</table>
+<p class="note soft-d">● used in that role. Also: VBA, Tableau, DuckDB, Regex, OCR, PowerShell, Copilot Agent Builder, Scrum and Kanban.</p>
+</div>
+</div></section>
+
+<section class="light"><div class="wrap">
+<p class="eyebrow reveal">Credentials</p>
+<h2 class="reveal d1">Always learning</h2>
+<div class="creds">
+<div>
+<div class="row reveal d1"><div class="credhead"><h3>Claude 101</h3><a class="cred" href="https://academy.claude.com/verify/81e252d99a6e9b294c6d11a5b9c55602" target="_blank" rel="noopener">Open credential ↗</a></div><p class="soft-l">Anthropic · Nov 2026</p></div>
+<div class="row reveal d1"><div class="credhead"><h3>Google Advanced Data Analytics</h3><a class="cred" href="https://www.credly.com/badges/7c0339ea-3abb-4618-9274-6931edbd05c2/linked_in_profile" target="_blank" rel="noopener">Open credential ↗</a></div><p class="soft-l">Google · Mar 2025</p></div>
+<div class="row reveal d2"><div class="credhead"><h3>Introductory Data Analytics</h3><a class="cred" href="https://www.credential.net/25d61b36-641a-4803-941a-a1cb1e113ffe" target="_blank" rel="noopener">Open credential ↗</a></div><p class="soft-l">UCD Professional Academy · Jul 2023</p></div>
+<div class="row reveal d2"><h3>BSc Business Administration</h3><p class="soft-l">Federal Rural University of Rio de Janeiro (UFRRJ)</p></div>
+<div class="row reveal d3"><h3>Advanced English</h3><p class="soft-l">International House Dublin · 2021–22</p></div>
+</div>
+<div>
+<div class="award reveal d1"><div class="star"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .7-5.3 4.8 1.6 7L12 17.8 5.7 21.1l1.6-7L2 9.3l7-.7z"/></svg></div><div><b>DMA Silver Award</b><span class="soft-d">Donegal Catch campaign · Musgrave / Elevate</span></div></div>
+<h3 class="reveal">FMCG brands I’ve worked with</h3>
+<div class="pills reveal d1"><span class="pill">Coca-Cola</span><span class="pill">PepsiCo</span><span class="pill">McCain</span><span class="pill">Suntory</span><span class="pill">Colgate-Palmolive</span><span class="pill">Britvic</span><span class="pill">Tayto</span><span class="pill">Red Bull</span><span class="pill">Birds Eye</span><span class="pill">L’Oréal</span><span class="pill">Kimberly-Clark</span></div>
+<h3 class="reveal">Content data I’ve worked with</h3>
+<div class="pills reveal d1"><span class="pill">Disney</span><span class="pill">Universal</span><span class="pill">Warner Bros.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="light" style="padding-top:0"><div class="wrap">
+<p class="eyebrow reveal">Why me</p>
+<h2 class="reveal d1">What I bring to your team</h2>
+<div class="why">
+<div class="r reveal d1"><div class="n">01</div><div><h3>Commercial sense</h3><p class="soft-l">I start with the business question, then pick the tool. Telecoms, airline and FMCG clients taught me what decision-makers need.</p></div></div>
+<div class="r reveal d2"><div class="n">02</div><div><h3>An automation mindset</h3><p class="soft-l">If a task is done by hand twice, I build a tool for it, and make it easy for people without a data background.</p></div></div>
+<div class="r reveal d3"><div class="n">03</div><div><h3>Clear storytelling</h3><p class="soft-l">Client reviews, deep dives and executive summaries for senior stakeholders, including at Coca-Cola and Suntory.</p></div></div>
+</div>
+<div class="pills reveal" style="margin-top:20px"><span class="pill">Portuguese (native)</span><span class="pill">English (fluent)</span><span class="pill">Spanish (intermediate)</span><span class="pill">Based in Ireland since 2021</span></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<div>
+<p class="eyebrow reveal">Let’s talk</p>
+<h2 class="reveal d1">Let’s turn your data into decisions.</h2>
+<div class="links reveal d2">
+<a href="mailto:danycsantana@live.com">danycsantana@live.com</a>
+<a href="https://www.linkedin.com/in/danyella-santana" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/DanyCSantana" target="_blank" rel="noopener">GitHub</a>
+<a href="https://github.com/DanyCSantana/Portfolio/blob/main/Danyella_Santana_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+</div>
+<p class="avail reveal d3">Available now · open to Data Analyst roles anywhere in Ireland</p>
+</div>
+<img class="reveal d2" src="dany-square.jpg" alt="Photo of Danyella Santana">
+</div></section>
+<footer>© 2026 Danyella Santana · Dublin, Ireland</footer>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40)},{passive:true});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function count(el){
+    var end=+el.dataset.count,suf=el.dataset.suffix||'',t0=null,d=1400;
+    if(reduce){el.textContent=end+suf;return}
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(end*e)+suf;if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(function(c){if(!c.dataset.done){c.dataset.done=1;count(c)}});
+    if(e.target.dataset.count&&!e.target.dataset.done){e.target.dataset.done=1;count(e.target)}
+    io.unobserve(e.target);
+  })},{threshold:.18});
+  document.querySelectorAll('.reveal,[data-watch],[data-count]').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
