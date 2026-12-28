@@ -83,15 +83,61 @@ nav ul a{text-decoration:none;opacity:.8} nav ul a:hover{opacity:1;color:var(--c
 @media (max-width:860px){.three{grid-template-columns:1fr}}
 
 /* timeline */
-.timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;padding-top:44px}
-.timeline .rail{position:absolute;top:10px;left:0;right:0;height:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
-.timeline.in .rail{transform:scaleX(1)}
-.timeline .node{position:relative}
-.timeline .node::before{content:"";position:absolute;top:-44px;left:0;width:22px;height:22px;border-radius:50%;background:var(--ink)}
-.timeline .node.next::before{background:var(--coral)}
-.timeline .yr{font-family:var(--display);font-size:34px;font-weight:700;color:var(--coral-d)}
-.timeline h3{margin:4px 0}
-@media (max-width:860px){.timeline{grid-template-columns:1fr 1fr}.timeline .rail{display:none}.timeline .node::before{display:none}}
+.tl{--a:28px;margin-top:56px}
+.tl-track{display:none}
+.tl.js .tl-track{display:flex}
+.tl-step{position:relative;flex:1 1 0;min-width:0;height:104px;border:0;cursor:pointer;font:inherit;color:var(--ink);text-align:left;background:var(--line);padding:0 var(--a) 0 calc(var(--a) + 20px);display:flex;flex-direction:column;justify-content:center;clip-path:polygon(0 0,calc(100% - var(--a)) 0,100% 50%,calc(100% - var(--a)) 100%,0 100%,var(--a) 50%);opacity:0;transform:translateX(-36px);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1),background .4s}
+.tl-step+.tl-step{margin-left:calc(6px - var(--a))}
+.tl-step:first-child{padding-left:24px;clip-path:polygon(0 0,calc(100% - var(--a)) 0,100% 50%,calc(100% - var(--a)) 100%,0 100%)}
+.tl-step:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,var(--a) 50%)}
+.tl.in .tl-step{opacity:1;transform:none;transition-delay:calc(var(--i)*.13s),calc(var(--i)*.13s),0s}
+.tl-step::before{content:"";position:absolute;inset:0;background:var(--coral);transform:scaleX(var(--p,0));transform-origin:left}
+.tl-step.done{background:var(--lilac)}
+.tl-step.done::before{opacity:0}
+.tl-step:not([aria-selected="true"]):hover{background:#D3C9B7}
+.tl-step.done:hover{background:#A48DFB!important}
+.tl-step span{position:relative;white-space:nowrap}
+.tl-yr{font-family:var(--display);font-weight:700;font-size:clamp(17px,2vw,25px);letter-spacing:-.02em;line-height:1.15}
+.tl-yr .s{display:none}
+.tl-co{font-size:15px;font-weight:500;margin-top:4px}
+.tl-step:focus-visible{outline:none}
+.tl-step:focus-visible .tl-co{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.tl-stage{display:grid;gap:18px;margin-top:18px}
+.tl-panel{background:var(--ink);color:var(--cream);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.45fr 1fr;gap:56px;align-items:center}
+.tl.js .tl-stage{background:var(--ink);border-radius:22px;overflow:hidden}
+.tl.js .tl-panel{grid-area:1/1;background:none;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.tl.js .tl-panel.on{visibility:visible;opacity:1;transition:opacity .45s .12s,visibility 0s}
+.tl.js .tl-panel>*>*{transform:translateX(calc(var(--d,1)*44px));opacity:0;transition:transform .3s,opacity .3s}
+.tl.js .tl-panel.on>*>*{transform:none;opacity:1;transition:transform .75s cubic-bezier(.2,.8,.2,1),opacity .55s}
+.tl.js .tl-panel.on>*>:nth-child(1){transition-delay:.1s}
+.tl.js .tl-panel.on>*>:nth-child(2){transition-delay:.18s}
+.tl.js .tl-panel.on>*>:nth-child(3){transition-delay:.28s}
+.tl.js .tl-panel.on>*>:nth-child(4){transition-delay:.36s}
+.tl-role{font-weight:700;font-size:17px}
+.tl-when{color:var(--soft-d);font-size:16px;margin-top:2px}
+.tl-panel h3{font-family:var(--display);font-size:clamp(28px,3.7vw,48px);line-height:1.08;letter-spacing:-.025em;margin-top:26px;text-wrap:balance}
+.tl-num{font-family:var(--display);font-weight:700;font-size:clamp(56px,7.4vw,96px);line-height:1;letter-spacing:-.04em;color:var(--lilac)}
+.tl-lbl{color:var(--soft-d);margin-top:8px;max-width:30ch}
+.tl-kh{font-size:14px;font-weight:700;margin:24px 0 10px}
+.tl-panel .pills{gap:8px}
+.tl-panel .pill{background:none;border-color:rgba(245,241,234,.3);font-size:14px;padding:6px 13px}
+.tl-cta{display:inline-block;background:var(--coral);color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:14px 26px;margin-top:22px}
+.tl-cta:hover{background:var(--lilac)}
+.tl-play{display:none;margin:16px 0 0 auto;align-items:center;gap:8px;background:none;border:1px solid var(--soft-l);color:var(--ink);border-radius:999px;font:inherit;font-size:14px;font-weight:700;padding:7px 16px;cursor:pointer}
+.tl.js .tl-play{display:flex}
+.tl-play:hover{background:var(--ink);color:var(--cream)}
+@media (max-width:860px){
+  .tl{--a:13px;margin-top:40px}
+  .tl-step{height:74px;padding:0 calc(var(--a) - 4px) 0 calc(var(--a) + 7px)}
+  .tl-step:first-child{padding-left:10px}
+  .tl-step+.tl-step{margin-left:calc(4px - var(--a))}
+  .tl-yr{font-family:var(--text);font-size:clamp(11.5px,3.5vw,19px)}
+  .tl-yr .l{display:none}.tl-yr .s{display:inline}
+  .tl-co{font-size:clamp(10.5px,3vw,15px);margin-top:2px}
+  .tl-panel{grid-template-columns:1fr;gap:30px;padding:30px 24px;align-items:start;align-content:start}
+}
+@media (prefers-reduced-motion:reduce){.tl *,.tl *::before{transition:none!important}}
+@media print{.tl.js .tl-panel{grid-area:auto;visibility:visible;opacity:1}.tl.js .tl-panel>*>*{opacity:1;transform:none}.tl-play{display:none!important}}
 
 /* cases */
 .case-head{display:flex;justify-content:space-between;gap:40px;align-items:end;flex-wrap:wrap}
@@ -251,13 +297,21 @@ footer{background:var(--ink);color:var(--soft-d);font-size:14px;padding:26px 0;t
 <section class="light" id="journey" style="padding-top:0"><div class="wrap">
 <p class="eyebrow reveal">The journey</p>
 <h2 class="reveal d1">From telecoms to content to retail media</h2>
-<p class="lead soft-l reveal d2" style="margin-top:18px;max-width:52ch">Across three industries, I’ve worked to answer questions like: Why are we losing customers? Why don’t people finish this content? Why did this campaign work? I’ve studied this with telecom customers, airline passengers and grocery shoppers.</p>
-<div class="timeline" data-watch>
-<div class="rail"></div>
-<div class="node reveal d1"><div class="yr">2017</div><h3>Oi S.A.</h3><p class="soft-l">Marketing Data Analyst · Rio de Janeiro</p><p style="margin-top:8px">Customer analysis across a base of 8M+.</p><p class="soft-l" style="margin-top:10px;font-size:15px"><b>KPIs analysed:</b> churn rate, retention rate, ARPU, customer value, conversion rate</p></div>
-<div class="node reveal d2"><div class="yr">2022</div><h3>Inflight Dublin</h3><p class="soft-l">Metadata Analyst · Dublin</p><p style="margin-top:8px">Automation for 20+ airlines and 8+ IFE systems.</p></div>
-<div class="node reveal d3"><div class="yr">2025</div><h3>Musgrave · Elevate</h3><p class="soft-l">Data &amp; Insights Analyst · Dublin</p><p style="margin-top:8px">Retail media measurement for 29+ FMCG brands.</p><p class="soft-l" style="margin-top:10px;font-size:15px"><b>KPIs analysed:</b> ROAS, sales uplift, incrementality, reach, penetration</p></div>
-<div class="node next reveal d4"><div class="yr">Next</div><h3>Data &amp; Insights Analyst</h3><p class="soft-l">Anywhere in Ireland</p><p style="margin-top:8px">Commercial, customer and marketing analysis.</p></div>
+<p class="lead soft-l reveal d2" style="margin-top:18px;max-width:52ch">Three industries, three questions I’ve worked to answer, with telecom customers, airline passengers and grocery shoppers.</p>
+<div class="tl" id="tl" data-watch>
+<div class="tl-track" role="tablist" aria-label="Career timeline">
+<button class="tl-step" type="button" role="tab" id="tl-t0" aria-controls="tl-p0" style="--i:0"><span class="tl-yr"><span class="l">2017 – 2021</span><span class="s">2017–21</span></span><span class="tl-co">Oi S.A.</span></button>
+<button class="tl-step" type="button" role="tab" id="tl-t1" aria-controls="tl-p1" style="--i:1"><span class="tl-yr"><span class="l">2022 – 2025</span><span class="s">2022–25</span></span><span class="tl-co">Inflight</span></button>
+<button class="tl-step" type="button" role="tab" id="tl-t2" aria-controls="tl-p2" style="--i:2"><span class="tl-yr"><span class="l">2025 – 2026</span><span class="s">2025–26</span></span><span class="tl-co">Musgrave</span></button>
+<button class="tl-step" type="button" role="tab" id="tl-t3" aria-controls="tl-p3" style="--i:3"><span class="tl-yr">Next</span><span class="tl-co">Your team</span></button>
+</div>
+<div class="tl-stage">
+<div class="tl-panel" id="tl-p0" aria-labelledby="tl-t0"><div><p class="tl-role">Marketing Data Analyst</p><p class="tl-when">Oi S.A., Rio de Janeiro · Dec 2017 – Oct 2021</p><h3>Why are we losing customers?</h3></div><div><div class="tl-num">8M+</div><p class="tl-lbl">customers in the base I analysed</p><p class="tl-kh">KPIs analysed</p><div class="pills"><span class="pill">Churn rate</span><span class="pill">Retention rate</span><span class="pill">ARPU</span><span class="pill">Customer value</span><span class="pill">Conversion rate</span></div></div></div>
+<div class="tl-panel" id="tl-p1" aria-labelledby="tl-t1"><div><p class="tl-role">Metadata Analyst</p><p class="tl-when">Inflight Dublin, Dublin · Jul 2022 – Oct 2025</p><h3>Why don’t people finish this content?</h3></div><div><div class="tl-num">20+</div><p class="tl-lbl">airlines supported with automation, across 8+ IFE systems</p><p class="tl-kh">KPIs analysed</p><div class="pills"><span class="pill">Clicks</span><span class="pill">Viewing time</span><span class="pill">Abandonment</span></div></div></div>
+<div class="tl-panel" id="tl-p2" aria-labelledby="tl-t2"><div><p class="tl-role">Data &amp; Insights Analyst</p><p class="tl-when">Musgrave · Elevate, Dublin · Nov 2025 – Nov 2026</p><h3>Why did this campaign work?</h3></div><div><div class="tl-num">29+</div><p class="tl-lbl">FMCG brands with retail media measurement</p><p class="tl-kh">KPIs analysed</p><div class="pills"><span class="pill">ROAS</span><span class="pill">Sales uplift</span><span class="pill">Incrementality</span><span class="pill">Reach</span><span class="pill">Penetration</span></div></div></div>
+<div class="tl-panel" id="tl-p3" aria-labelledby="tl-t3"><div><p class="tl-role">What’s next</p><p class="tl-when">Anywhere in Ireland</p><h3>Data &amp; Insights Analyst</h3></div><div><p class="tl-lbl">Commercial, customer and marketing analysis.</p><a class="tl-cta" href="#contact">Let’s talk</a></div></div>
+</div>
+<button class="tl-play" type="button">Pause</button>
 </div>
 </div></section>
 
@@ -444,6 +498,51 @@ footer{background:var(--ink);color:var(--soft-d);font-size:14px;padding:26px 0;t
     if(e.target.dataset.count&&!e.target.dataset.done){e.target.dataset.done=1;count(e.target)}
     io.unobserve(e.target);
   })},{threshold:.18});
+  /* career timeline: plays through once while on screen, then waits */
+  (function(){
+    var tl=document.getElementById('tl');if(!tl)return;
+    var steps=[].slice.call(tl.querySelectorAll('.tl-step')),panels=[].slice.call(tl.querySelectorAll('.tl-panel')),
+        btn=tl.querySelector('.tl-play'),DUR=5500,cur=0,el=0,last=0,playing=!reduce,seen=false,hold=false,raf=0;
+    tl.classList.add('js');
+    panels.forEach(function(p){p.setAttribute('role','tabpanel')});
+    function paint(){steps[cur].style.setProperty('--p',playing?Math.min(el/DUR,1):1)}
+    function label(){btn.textContent=playing?'Pause':(cur===steps.length-1?'Replay':'Play')}
+    function show(i){
+      tl.style.setProperty('--d',i<cur?-1:1);cur=i;el=0;
+      steps.forEach(function(b,k){
+        var on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
+        b.classList.toggle('done',k<i);b.style.setProperty('--p',0);panels[k].classList.toggle('on',on);
+      });
+      paint();label();
+    }
+    function tick(t){
+      raf=0;if(!playing||!seen)return;
+      var dt=last?Math.min(t-last,100):0;last=t;
+      if(!hold)el+=dt;
+      if(el>=DUR){if(cur<steps.length-1)show(cur+1);else playing=false}
+      paint();label();run();
+    }
+    function run(){if(playing&&seen&&!raf)raf=requestAnimationFrame(tick)}
+    function stop(){playing=false;paint();label()}
+    steps.forEach(function(b,i){
+      b.addEventListener('click',function(){playing=false;show(i)});
+      b.addEventListener('keydown',function(e){
+        var n=steps.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+        if(k===undefined)return;e.preventDefault();playing=false;show(k);steps[k].focus();
+      });
+    });
+    btn.addEventListener('click',function(){
+      if(playing)return stop();
+      playing=true;last=0;show(cur===steps.length-1?0:cur);run();
+    });
+    var stage=tl.querySelector('.tl-stage');
+    stage.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true});
+    stage.addEventListener('pointerleave',function(){hold=false});
+    stage.addEventListener('focusin',function(){hold=true});
+    stage.addEventListener('focusout',function(){hold=false});
+    show(0);
+    new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;last=0;run()},{threshold:.35}).observe(tl);
+  })();
   document.querySelectorAll('.reveal,[data-watch],[data-count]').forEach(function(el){io.observe(el)});
 })();
 </script>
